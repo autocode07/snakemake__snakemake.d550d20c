@@ -271,11 +271,11 @@ class _IOFile(str):
         return get_flag_value(self._file, "multiext")
 
     def update_remote_filepath(self):
-        # if the file string is different in the iofile, update the remote object
-        # (as in the case of wildcard expansion)
-        remote_object = self.remote_object
-        if remote_object._file != self._file:
-            remote_object._iofile = self
+        """Update the remote object's file path to match this IOFile's path."""
+        if self.is_remote:
+            # Update the remote object's _iofile reference to point to this instance
+            # This ensures the remote object uses the correct file path
+            self.remote_object._iofile = self
 
     @property
     def should_keep_local(self):
